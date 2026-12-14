@@ -24,14 +24,7 @@ def main():
 
     print(f"Cleaned dataset saved to: {clean_output}")
 
-    clean_output = OUTPUT_DIR / "geolocation_deduplicated.csv"
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    clean_df.to_csv(clean_output, index=False)
-
-    print(f"Cleaned dataset saved to: {clean_output}")
-
+   
     # Count actual unique latitude-longitude pairs
     coordinate_counts = (
         clean_df.groupby("geolocation_zip_code_prefix")
